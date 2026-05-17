@@ -1,0 +1,165 @@
+:root{
+  --bg:#0b0f17;
+  --panel:#101827;
+  --panel2:#0f1624;
+  --text:#e6edf7;
+  --muted:#9fb0c5;
+  --border:rgba(255,255,255,.08);
+  --primary:#4ea1ff;
+  --danger:#ff5d5d;
+  --ok:#35d07f;
+  --focus:rgba(78,161,255,.35);
+  --radius:12px;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:linear-gradient(180deg, #070a10, #0b0f17);
+  color:var(--text);
+}
+
+.app{min-height:100%; display:flex; flex-direction:column}
+
+.topbar{
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  background:rgba(16,24,39,.7);
+  backdrop-filter: blur(10px);
+}
+.brand__title{font-weight:700; letter-spacing:.5px}
+.brand__subtitle{font-size:12px; color:var(--muted); margin-top:2px}
+.topbar__actions{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end}
+
+.layout{display:grid; grid-template-columns: 320px 1fr; min-height:0; flex:1}
+.sidebar{
+  border-right:1px solid var(--border);
+  background:rgba(16,24,39,.45);
+  display:flex; flex-direction:column; min-height:0;
+}
+.sidebar__tools{padding:12px; border-bottom:1px solid var(--border)}
+.sidebar__footer{padding:12px; border-top:1px solid var(--border)}
+.hint{font-size:12px; color:var(--muted)}
+.status{margin-top:8px; font-size:12px; color:var(--muted); min-height:16px}
+
+.content{min-width:0; padding:14px; display:flex}
+
+.btn{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.04);
+  color:var(--text);
+  padding:9px 12px;
+  border-radius:10px;
+  cursor:pointer;
+}
+.btn:hover{background:rgba(255,255,255,.06)}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+.btn--primary{border-color:rgba(78,161,255,.4); background:rgba(78,161,255,.12)}
+.btn--primary:hover{background:rgba(78,161,255,.18)}
+.btn--danger{border-color:rgba(255,93,93,.4); background:rgba(255,93,93,.12)}
+.btn--danger:hover{background:rgba(255,93,93,.18)}
+.btn--small{padding:6px 10px; border-radius:9px; font-size:12px}
+
+.field{display:flex; flex-direction:column; gap:6px}
+.field__label{font-size:12px; color:var(--muted)}
+.input{
+  width:100%;
+  background:rgba(255,255,255,.03);
+  border:1px solid var(--border);
+  color:var(--text);
+  border-radius:10px;
+  padding:10px 10px;
+  outline:none;
+}
+.input:focus{border-color:rgba(78,161,255,.5); box-shadow:0 0 0 4px var(--focus)}
+.input--title{font-size:18px; font-weight:700; padding:12px 12px}
+.textarea{min-height:140px; resize:vertical; line-height:1.5}
+select.input{padding-right:30px}
+
+.grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; margin-bottom:14px}
+
+.panel{
+  width:100%;
+  background:rgba(16,24,39,.45);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex; flex-direction:column; min-height:0;
+}
+.panel__header{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border-bottom:1px solid var(--border)}
+.panel__title{flex:1; min-width:0}
+.panel__body{padding:12px; overflow:auto}
+.panel__footer{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px; border-top:1px solid var(--border); color:var(--muted); font-size:12px}
+.muted{color:var(--muted)}
+
+.seg{display:inline-flex; border:1px solid var(--border); border-radius:12px; overflow:hidden}
+.seg__btn{border:0; background:transparent; color:var(--muted); padding:8px 12px; cursor:pointer}
+.seg__btn[aria-selected="true"]{background:rgba(255,255,255,.06); color:var(--text)}
+
+.section{border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:12px; background:rgba(0,0,0,.12)}
+.section__head{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px}
+.section__title{font-weight:700}
+
+.list{overflow:auto; padding:8px; display:flex; flex-direction:column; gap:8px; min-height:0}
+.item{
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:rgba(255,255,255,.03);
+  padding:10px;
+  cursor:pointer;
+}
+.item:hover{background:rgba(255,255,255,.05)}
+.item--active{border-color:rgba(78,161,255,.45); background:rgba(78,161,255,.10)}
+.item__title{font-weight:700; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.item__meta{margin-top:4px; font-size:12px; color:var(--muted); display:flex; gap:10px; flex-wrap:wrap}
+.badge{font-size:11px; padding:2px 8px; border:1px solid var(--border); border-radius:999px; color:var(--muted)}
+.badge--ok{border-color:rgba(53,208,127,.35); color:rgba(53,208,127,.9)}
+
+.table{display:grid; gap:8px}
+.row{display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); gap:8px; align-items:center}
+.row .input{padding:8px 8px; border-radius:10px}
+.row__actions{display:flex; gap:6px; justify-content:flex-end}
+.iconbtn{
+  border:1px solid var(--border);
+  background:rgba(255,255,255,.03);
+  color:var(--muted);
+  border-radius:10px;
+  padding:8px 10px;
+  cursor:pointer;
+}
+.iconbtn:hover{background:rgba(255,255,255,.05); color:var(--text)}
+
+.listbox{display:flex; flex-direction:column; gap:8px}
+.pill{display:flex; gap:8px; align-items:center}
+.pill .input{flex:1}
+
+.checklist{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+.check{
+  display:flex; gap:8px; align-items:flex-start;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:10px;
+  background:rgba(255,255,255,.02);
+}
+.check input{margin-top:2px}
+.check__text{font-size:13px}
+
+.empty{
+  width:100%;
+  border:1px dashed var(--border);
+  border-radius:var(--radius);
+  padding:28px;
+  background:rgba(255,255,255,.02);
+  align-self:flex-start;
+}
+.empty__title{font-weight:800; font-size:18px}
+.empty__desc{color:var(--muted); margin:8px 0 14px; line-height:1.5}
+
+@media (max-width: 980px){
+  .layout{grid-template-columns: 1fr}
+  .sidebar{min-height:220px; border-right:0; border-bottom:1px solid var(--border)}
+  .grid{grid-template-columns: 1fr}
+  .checklist{grid-template-columns:1fr}
+}

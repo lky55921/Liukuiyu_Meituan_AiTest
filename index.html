@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>视频会议助手</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__title">视频会议助手</div>
+        <div class="brand__subtitle">聚焦会前准备 · 会后跟进</div>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn" id="btnNew" type="button">新建会议</button>
+        <button class="btn btn--danger" id="btnDelete" type="button" disabled>删除</button>
+        <button class="btn btn--primary" id="btnCopyMd" type="button" disabled>复制纪要(MD)</button>
+        <button class="btn" id="btnDownloadMd" type="button" disabled>下载 .md</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <div class="sidebar__tools">
+          <label class="field">
+            <span class="field__label">搜索会议</span>
+            <input class="input" id="search" placeholder="按标题/参会人搜索" autocomplete="off" />
+          </label>
+        </div>
+
+        <div class="list" id="meetingList" aria-label="会议列表"></div>
+
+        <div class="sidebar__footer">
+          <div class="hint">数据仅保存在本地浏览器（localStorage）</div>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="empty" id="emptyState">
+          <div class="empty__title">先创建一场会议</div>
+          <div class="empty__desc">把会前信息集中到一个地方，会后自动生成纪要与待办。</div>
+          <button class="btn btn--primary" id="btnNewInline" type="button">新建会议</button>
+        </div>
+
+        <div class="panel" id="editor" hidden>
+          <div class="panel__header">
+            <div class="panel__title">
+              <input class="input input--title" id="title" placeholder="会议标题" autocomplete="off" />
+            </div>
+            <div class="seg" role="tablist" aria-label="模式切换">
+              <button class="seg__btn" id="tabPre" type="button" role="tab" aria-selected="true">会前准备</button>
+              <button class="seg__btn" id="tabPost" type="button" role="tab" aria-selected="false">会后跟进</button>
+            </div>
+          </div>
+
+          <div class="panel__body">
+            <div class="grid" id="baseFields">
+              <label class="field">
+                <span class="field__label">开始时间</span>
+                <input class="input" id="startAt" type="datetime-local" />
+              </label>
+              <label class="field">
+                <span class="field__label">预计时长(分钟)</span>
+                <input class="input" id="duration" type="number" min="0" step="5" placeholder="60" />
+              </label>
+              <label class="field">
+                <span class="field__label">平台</span>
+                <select class="input" id="platform">
+                  <option value="">未选择</option>
+                  <option value="Zoom">Zoom</option>
+                  <option value="Teams">Microsoft Teams</option>
+                  <option value="腾讯会议">腾讯会议</option>
+                  <option value="钉钉">钉钉</option>
+                  <option value="飞书">飞书</option>
+                  <option value="其他">其他</option>
+                </select>
+              </label>
+              <label class="field">
+                <span class="field__label">会议链接/号</span>
+                <input class="input" id="meetingLink" placeholder="https://... 或 会议号" autocomplete="off" />
+              </label>
+            </div>
+
+            <div class="tab" id="viewPre" role="tabpanel" aria-label="会前准备">
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">参会人</div>
+                  <button class="btn btn--small" id="addParticipant" type="button">添加</button>
+                </div>
+                <div class="table" id="participants"></div>
+              </div>
+
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">议程</div>
+                  <button class="btn btn--small" id="addAgenda" type="button">添加</button>
+                </div>
+                <div class="listbox" id="agenda"></div>
+              </div>
+
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">材料/链接</div>
+                  <button class="btn btn--small" id="addMaterial" type="button">添加</button>
+                </div>
+                <div class="table" id="materials"></div>
+              </div>
+
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">会前检查清单</div>
+                </div>
+                <div class="checklist" id="prepChecklist"></div>
+              </div>
+            </div>
+
+            <div class="tab" id="viewPost" role="tabpanel" aria-label="会后跟进" hidden>
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">会议纪要</div>
+                  <button class="btn btn--small" id="btnNoteTemplate" type="button">用议程生成模板</button>
+                </div>
+                <label class="field">
+                  <span class="field__label">要点记录</span>
+                  <textarea class="input textarea" id="notes" placeholder="记录讨论要点、风险、需要补充的信息..."></textarea>
+                </label>
+              </div>
+
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">关键结论/决策</div>
+                  <button class="btn btn--small" id="addDecision" type="button">添加</button>
+                </div>
+                <div class="listbox" id="decisions"></div>
+              </div>
+
+              <div class="section">
+                <div class="section__head">
+                  <div class="section__title">待办事项</div>
+                  <button class="btn btn--small" id="addAction" type="button">添加</button>
+                </div>
+                <div class="table" id="actions"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel__footer">
+            <button class="btn" id="btnSave" type="button">立即保存</button>
+            <div class="muted">修改会自动保存；纪要导出包含会前+会后信息</div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

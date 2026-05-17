@@ -1,2 +1,17 @@
-# Liukuiyu_Meituan_AiTest
-A lightweight video conferencing assistant that doesn't rely on a backend
+# 视频会议助手
+
+一个不依赖后端的轻量网页应用，聚焦：**会前准备** 与 **会后跟进**，解决会议资料分散、纪要整理耗时、待办遗漏的问题。
+
+## 功能
+
+- 会前：参会人、议程、材料链接、会前检查清单
+- 会后：纪要要点、关键结论/决策、待办事项（负责人/截止/状态）
+- 一键生成会议纪要（Markdown），支持复制与下载
+- 自动保存到本地浏览器（localStorage）
+
+## 使用方式
+
+- 方式 1：直接用浏览器打开 `index.html`
+- 方式 2（推荐）：VS Code 安装 Live Server 扩展后右键 `index.html` → Open with Live Server
+
+> 提示：数据保存在当前浏览器本地；更换浏览器/清除缓存后数据会丢失。
